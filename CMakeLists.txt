@@ -679,6 +679,23 @@ if (GPUPAD_ENABLE_D3D)
         dxgi)
 endif()
 
+set(GPUPAD_D3D12_AGILITY_CORE "" CACHE FILEPATH
+    "Path to a retail Agility SDK 619 D3D12Core.dll")
+if (GPUPAD_D3D12_AGILITY_CORE)
+    get_filename_component(AGILITY_CORE_NAME "${GPUPAD_D3D12_AGILITY_CORE}" NAME)
+    if (NOT WIN32 OR NOT GPUPAD_ENABLE_D3D)
+        message(FATAL_ERROR "GPUPAD_D3D12_AGILITY_CORE requires Windows and Direct3D 12")
+    endif()
+    if (NOT EXISTS "${GPUPAD_D3D12_AGILITY_CORE}" OR
+        IS_DIRECTORY "${GPUPAD_D3D12_AGILITY_CORE}" OR
+        NOT AGILITY_CORE_NAME STREQUAL "D3D12Core.dll")
+        message(FATAL_ERROR "GPUPAD_D3D12_AGILITY_CORE must point to D3D12Core.dll")
+    endif()
+    set_property(SOURCE src/render/direct3d/D3DDevice.cpp APPEND PROPERTY
+        COMPILE_DEFINITIONS GPUPAD_D3D12_AGILITY_SDK=619)
+    install(FILES "${GPUPAD_D3D12_AGILITY_CORE}" DESTINATION "bin/D3D12")
+endif()
+
 # DXC -------------------------
 if (WIN32)
     target_link_libraries(${PROJECT_NAME} PRIVATE d3dcompiler)

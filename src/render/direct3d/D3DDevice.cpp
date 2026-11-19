@@ -4,6 +4,14 @@
 
 #  include "message/MessageList.h"
 
+#  if defined(GPUPAD_D3D12_AGILITY_SDK)
+extern "C" {
+__declspec(dllexport) extern const UINT D3D12SDKVersion =
+    GPUPAD_D3D12_AGILITY_SDK;
+__declspec(dllexport) extern const char *D3D12SDKPath = ".\\D3D12\\";
+}
+#  endif
+
 namespace {
 #  if !defined(NDEBUG)
     const bool sDebugLayerEnabled = [] {
